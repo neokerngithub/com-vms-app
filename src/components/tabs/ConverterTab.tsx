@@ -55,7 +55,7 @@ function ResetButton({ onClick }: { onClick: () => void }) {
     <button
       onClick={onClick}
       aria-label="Reset form"
-      className="tap grid size-11 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-muted-foreground"
+      className="tap grid size-9 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-muted-foreground"
     >
       <RotateCcw className="size-4" />
     </button>
@@ -84,7 +84,7 @@ function ConvertMode() {
     <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
       <div className="surface-card space-y-3 p-4">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+          <p className="text-[12.5px] font-semibold text-foreground">
             Area
           </p>
           <ResetButton onClick={reset} />
@@ -107,7 +107,7 @@ function ConvertMode() {
           touched ? "opacity-100" : "opacity-40",
         )}
       >
-        <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+        <p className="text-[12.5px] font-semibold text-foreground">
           Total area
         </p>
         <p className="mt-2 text-3xl font-extrabold">
@@ -138,13 +138,13 @@ function UnitSelect({
 }) {
   return (
     <div className="space-y-2">
-      <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+      <p className="text-[12.5px] font-semibold text-foreground">
         {label}
       </p>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-12 w-full rounded-xl border border-border bg-surface-2 px-3 text-sm font-semibold text-foreground outline-none ring-ring focus:ring-2"
+        className="h-9 w-full rounded-md border border-border bg-surface-2 px-3 text-sm font-semibold text-foreground outline-none ring-ring focus:ring-2"
       >
         {UNIT_ORDER.map((u) => (
           <option key={u} value={u}>
@@ -196,7 +196,7 @@ function CombinedMode() {
             }}
           />
         </div>
-        <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+        <p className="text-[12.5px] font-semibold text-foreground">
           {system === "Terai" ? "Bigha-Kattha-Dhur-Kanwa" : "Ropani-Aana-Paisa-Dam"}
         </p>
         <input
@@ -223,7 +223,7 @@ function BreakdownCards({ sqft, faded }: { sqft: number; faded: boolean }) {
     <div className={cn("space-y-3 transition-opacity", faded ? "opacity-40" : "opacity-100")}>
       {UNIT_GROUPS.map((g) => (
         <div key={g.label} className="surface-card p-4">
-          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+          <p className="text-[12.5px] font-semibold text-foreground">
             {g.label}
           </p>
           {g.label !== "Metric" && (
@@ -324,7 +324,7 @@ function ArithmeticMode() {
                   disabled={i === 0}
                   aria-label={op === "+" ? "Add parcel" : "Subtract parcel"}
                   className={cn(
-                    "tap grid size-11 place-items-center rounded-lg text-sm font-bold disabled:opacity-60",
+                    "tap grid size-9 place-items-center rounded-lg text-sm font-bold disabled:opacity-60",
                     row.op === op
                       ? "gradient-brand text-primary-foreground"
                       : "text-muted-foreground",
@@ -338,7 +338,7 @@ function ArithmeticMode() {
               <button
                 onClick={() => setRows((rs) => rs.filter((r) => r.id !== row.id))}
                 aria-label="Remove row"
-                className="tap grid size-11 place-items-center rounded-xl border border-border bg-surface-2 text-destructive"
+                className="tap grid size-9 place-items-center rounded-xl border border-border bg-surface-2 text-destructive"
               >
                 <Trash2 className="size-4" />
               </button>
@@ -352,12 +352,12 @@ function ArithmeticMode() {
               onChange={(e) => update(row.id, { value: e.target.value })}
               placeholder={exampleFor(row.unit)}
               maxLength={32}
-              className="h-12 w-full rounded-xl border border-border bg-surface-2 px-4 text-base font-bold text-foreground outline-none ring-ring placeholder:text-muted-foreground placeholder:opacity-40 focus:ring-2"
+              className="h-9 w-full rounded-md border border-border bg-surface-2 px-4 text-base font-bold text-foreground outline-none ring-ring placeholder:text-muted-foreground placeholder:opacity-40 focus:ring-2"
             />
             <select
               value={row.unit}
               onChange={(e) => update(row.id, { unit: e.target.value })}
-              className="h-12 shrink-0 rounded-xl border border-border bg-surface-2 px-3 text-xs font-bold text-foreground outline-none ring-ring focus:ring-2"
+              className="h-9 shrink-0 rounded-md border border-border bg-surface-2 px-3 text-xs font-bold text-foreground outline-none ring-ring focus:ring-2"
             >
               <optgroup label="Single unit">
                 {UNIT_ORDER.map((u) => (
@@ -382,7 +382,7 @@ function ArithmeticMode() {
               row.value.trim() ? "opacity-100" : "opacity-40",
             )}
           >
-            <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+            <span className="text-[12.5px] font-semibold text-foreground">
               Sub-total
             </span>
             <span className="text-sm font-bold text-foreground">
@@ -408,7 +408,7 @@ function ArithmeticMode() {
           touched ? "opacity-100" : "opacity-40",
         )}
       >
-        <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+        <p className="text-[12.5px] font-semibold text-foreground">
           Total
         </p>
         <p className="mt-2 text-3xl font-extrabold">

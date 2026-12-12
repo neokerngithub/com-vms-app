@@ -194,7 +194,7 @@ function AdminPage() {
 
       <div className="grid gap-2 sm:grid-cols-3">
         <label className="space-y-1.5">
-          <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+          <span className="text-[12.5px] font-semibold text-foreground">
             NEC number
           </span>
           <input
@@ -207,12 +207,12 @@ function AdminPage() {
               }
             }}
             placeholder="NEC-0000"
-            className="h-12 w-full rounded-xl border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
+            className="h-9 w-full rounded-md border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
           />
         </label>
 
         <label className="space-y-1.5">
-          <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+          <span className="text-[12.5px] font-semibold text-foreground">
             DEAN number
           </span>
           <input
@@ -225,18 +225,18 @@ function AdminPage() {
               }
             }}
             placeholder="DEAN-0000"
-            className="h-12 w-full rounded-xl border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
+            className="h-9 w-full rounded-md border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
           />
         </label>
 
         <label className="space-y-1.5">
-          <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+          <span className="text-[12.5px] font-semibold text-foreground">
             Role
           </span>
           <select
             value={u.role}
             onChange={(e) => void save({ id: u.id, role: e.target.value as AdminRole })}
-            className="h-12 w-full rounded-xl border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
+            className="h-9 w-full rounded-md border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
           >
             <option value="admin">Admin</option>
             <option value="valuator">Valuator</option>
@@ -282,21 +282,21 @@ function AdminPage() {
         <div className="page-transition space-y-3 pb-8">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="surface-card p-4">
-              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Total records</p>
+              <p className="text-[12.5px] font-semibold text-foreground">Total records</p>
               <p className="mt-1 text-2xl font-bold text-foreground">{data.length + bin.length}</p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {data.length} active · {bin.length} in Recycle Bin
               </p>
             </div>
             <div className="surface-card p-4">
-              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Valuators</p>
+              <p className="text-[12.5px] font-semibold text-foreground">Valuators</p>
               <p className="mt-1 text-2xl font-bold text-foreground">{usersLoading ? "…" : valuators.length}</p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {necVerified} NEC verified · {deanVerified} DEAN verified
               </p>
             </div>
             <div className="surface-card p-4">
-              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Pending moderation</p>
+              <p className="text-[12.5px] font-semibold text-foreground">Pending moderation</p>
               <p className="mt-1 text-2xl font-bold text-foreground">{pending.length + pendingRates.length}</p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {pending.length} verifications · {pendingRates.length} rate contributions
@@ -512,9 +512,9 @@ function AdminPage() {
                   </div>
                   {editingRateId === r.id ? (
                     <div className="space-y-2">
-                      <label className="block text-xs text-muted-foreground">Fiscal year<input value={rateYear} onChange={(e) => setRateYear(e.target.value)} maxLength={30} className="mt-1 h-12 w-full rounded-xl border border-border bg-background px-4 text-sm text-foreground" /></label>
-                      <label className="block text-xs text-muted-foreground">District / Office<input value={rateOffice} onChange={(e) => setRateOffice(e.target.value)} maxLength={120} className="mt-1 h-12 w-full rounded-xl border border-border bg-background px-4 text-sm text-foreground" /></label>
-                      <label className="block text-xs text-muted-foreground">Document link or uploaded PDF path<input value={rateUrl} onChange={(e) => setRateUrl(e.target.value)} maxLength={500} className="mt-1 h-12 w-full rounded-xl border border-border bg-background px-4 text-sm text-foreground" /></label>
+                      <label className="block text-xs text-muted-foreground">Fiscal year<input value={rateYear} onChange={(e) => setRateYear(e.target.value)} maxLength={30} className="mt-1 h-9 w-full rounded-md border border-border bg-background px-4 text-sm text-foreground" /></label>
+                      <label className="block text-xs text-muted-foreground">District / Office<input value={rateOffice} onChange={(e) => setRateOffice(e.target.value)} maxLength={120} className="mt-1 h-9 w-full rounded-md border border-border bg-background px-4 text-sm text-foreground" /></label>
+                      <label className="block text-xs text-muted-foreground">Document link or uploaded PDF path<input value={rateUrl} onChange={(e) => setRateUrl(e.target.value)} maxLength={500} className="mt-1 h-9 w-full rounded-md border border-border bg-background px-4 text-sm text-foreground" /></label>
                       <div className="grid grid-cols-2 gap-2">
                         <Button variant="outline" onClick={() => setEditingRateId(null)} className="tap rounded-xl">Cancel</Button>
                         <Button disabled={updateRate.isPending || !rateOffice.trim() || !rateYear.trim() || !rateUrl.trim()} onClick={() => void run(async () => { await updateRate.mutateAsync({ id: r.id, district_office: rateOffice.trim(), fiscal_year: rateYear.trim(), pdf_url: rateUrl.trim() }); setEditingRateId(null); }, "Contribution updated")} className="tap gradient-brand rounded-xl text-primary-foreground">Save changes</Button>

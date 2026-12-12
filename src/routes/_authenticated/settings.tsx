@@ -138,7 +138,7 @@ function SettingsPage() {
     <AppShell title="Settings" back>
       <div className="gap-4 pb-8 lg:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
         <form onSubmit={saveProfile} className="surface-card space-y-4 p-4">
-          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">User Profile</p>
+          <p className="text-[12.5px] font-semibold text-foreground">User Profile</p>
           <div className="flex items-center gap-3">
             <Button type="button" variant="ghost" size="icon" onClick={() => fileRef.current?.click()} aria-label="Update profile picture" className="relative size-16 shrink-0 overflow-hidden rounded-full bg-surface-2 p-0 ring-2 ring-border">
               <img src={preview ?? avatarUrl ?? "/branding/Round_Logo.png"} alt="Profile picture" className="size-full object-cover" />
@@ -156,7 +156,7 @@ function SettingsPage() {
           <Button type="submit" disabled={saving} className="tap gradient-brand h-10 rounded-md px-6 text-sm font-semibold text-primary-foreground">{saving ? "Saving…" : "Save Changes"}</Button>
         </form>
         <div id="preferences" className="surface-card scroll-mt-24 p-4">
-          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+          <p className="text-[12.5px] font-semibold text-foreground">
             App Preferences
           </p>
           <div className="mt-3 flex items-center justify-between gap-4">
@@ -193,7 +193,7 @@ function SettingsPage() {
         </div>
 
         <div id="support" className="surface-card scroll-mt-24 p-4">
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+          <p className="flex items-center gap-2 text-[12.5px] font-semibold text-foreground">
             <LifeBuoy className="size-4" /> Support & Contact
           </p>
           <div className="mt-3 space-y-2">
@@ -216,7 +216,7 @@ function SettingsPage() {
         </div>
 
         <div id="permissions" className="surface-card scroll-mt-24 p-4">
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+          <p className="flex items-center gap-2 text-[12.5px] font-semibold text-foreground">
             <ShieldCheck className="size-4" /> Permissions & Reporting
           </p>
           <p className="mt-2 text-sm font-bold text-foreground">
@@ -235,7 +235,7 @@ function SettingsPage() {
           </p>
         </div>
         <div id="legal" className="surface-card p-4">
-          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Legal & About</p>
+          <p className="text-[12.5px] font-semibold text-foreground">Legal & About</p>
           <div className="mt-3 grid gap-2 sm:grid-cols-3">
             {([["terms","Terms of Service",FileText],["privacy","Privacy Policy",Lock],["about","About VMS",Info]] as const).map(([doc,label,Icon]) => (
               <button key={doc} type="button" onClick={() => setLegal(doc)} className="flex items-center gap-2 rounded-lg border border-border bg-surface-2 px-3 py-2.5 text-sm font-semibold text-foreground hover:border-primary">

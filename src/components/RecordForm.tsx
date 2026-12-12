@@ -121,7 +121,7 @@ export function RecordForm({
     );
   };
 
-  const field = "h-12 rounded-xl border-border bg-surface-2 text-foreground";
+  const field = "h-9 rounded-md border-border bg-surface-2 text-foreground";
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

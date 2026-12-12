@@ -199,7 +199,7 @@ export function MapLocateButton({
         }
       }}
       className={cn(
-        "tap fixed bottom-24 right-6 z-10 grid size-12 place-items-center rounded-xl border border-border bg-background text-primary shadow-[var(--shadow-elegant)]",
+        "tap fixed bottom-6 right-6 z-10 grid size-9 place-items-center rounded-xl border border-border bg-background text-primary shadow-[var(--shadow-elegant)]",
         className,
       )}
     >
@@ -373,7 +373,7 @@ export default function MapView({
               onFocus={() => setOpenList(true)}
               placeholder="Search place or 26.4525, 87.2718"
               aria-label="Search the map"
-              className="h-12 min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+              className="h-9 min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
             />
             {query && (
               <button

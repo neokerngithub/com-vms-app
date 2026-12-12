@@ -41,7 +41,7 @@ export const Route = createFileRoute("/_authenticated/calculator")({
 function UnitSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger className="h-12 rounded-xl border-border bg-surface-2 text-foreground">
+      <SelectTrigger className="h-9 rounded-md border-border bg-surface-2 text-foreground">
         <SelectValue />
       </SelectTrigger>
       <SelectContent className="rounded-xl border-border bg-popover">
@@ -79,7 +79,7 @@ function NumberField({
         inputMode="decimal"
         placeholder={placeholder ?? ""}
         onChange={(e) => onChange(e.target.value)}
-        className="h-12 w-full min-w-0 rounded-xl border border-border bg-surface-2 px-4 text-base font-semibold text-foreground outline-none ring-ring focus:ring-2"
+        className="h-9 w-full min-w-0 rounded-md border border-border bg-surface-2 px-4 text-[13.5px] font-medium font-mono text-foreground outline-none ring-ring focus:ring-2"
       />
     </div>
   );
@@ -127,16 +127,16 @@ function CalculatorPage() {
   return (
     <AppShell title="Advanced Calculator" back>
       <div className="grid gap-4 pb-8 lg:grid-cols-12 lg:items-start">
-        <div className="space-y-4 lg:col-span-7">
+        <div className="space-y-4 lg:col-span-6">
         <section className="surface-card space-y-4 p-4">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+            <p className="text-[12.5px] font-semibold text-foreground">
               Property area
             </p>
             <button
               onClick={reset}
               aria-label="Reset form"
-              className="tap grid size-11 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-muted-foreground"
+              className="tap grid size-9 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-muted-foreground"
             >
               <RotateCcw className="size-4" />
             </button>
@@ -155,7 +155,7 @@ function CalculatorPage() {
 
 
         <section className="surface-card space-y-4 p-4">
-          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+          <p className="text-[12.5px] font-semibold text-foreground">
             Rates
           </p>
           <div className="grid grid-cols-[minmax(0,1fr)_9.5rem] gap-3">
@@ -204,7 +204,7 @@ function CalculatorPage() {
         </section>
 
         <section className="surface-card space-y-5 p-4">
-          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+          <p className="text-[12.5px] font-semibold text-foreground">
             Weighting
           </p>
           <div>
@@ -242,13 +242,13 @@ function CalculatorPage() {
         </section>
 
         </div>
-        <div className="space-y-4 lg:sticky lg:top-4 lg:col-span-5">
+        <div className="space-y-4 lg:sticky lg:top-4 lg:col-span-6">
         <section className={"surface-card overflow-hidden p-0" + (touched ? "" : " opacity-40")}>
           <div className="gradient-brand px-5 py-4">
             <p className="text-xs font-bold uppercase tracking-widest text-primary-foreground/80">
               Fair market value
             </p>
-            <p className="mt-1 text-3xl font-extrabold text-primary-foreground">
+            <p className="mt-1 font-mono text-2xl font-semibold text-primary-foreground">
               {formatNPR(result.fairMarketValue)}
             </p>
           </div>

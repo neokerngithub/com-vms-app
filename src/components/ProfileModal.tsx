@@ -58,7 +58,7 @@ export function ProfileModal({
           </DialogPrimitive.Description>
           <DialogPrimitive.Close
             aria-label="Close profile"
-            className="tap absolute right-3 top-3 grid size-11 place-items-center rounded-xl text-muted-foreground"
+            className="tap absolute right-3 top-3 grid size-9 place-items-center rounded-xl text-muted-foreground"
           >
             <X className="size-4" />
           </DialogPrimitive.Close>

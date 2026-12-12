@@ -146,7 +146,7 @@ function AuthPage() {
                 onChange={(e) => setFullName(e.target.value)}
                 required
                 maxLength={80}
-                className="h-12 rounded-xl border-border bg-surface-2"
+                className="h-9 rounded-md border-border bg-surface-2"
                 placeholder="Ram Bahadur"
               />
             </div>
@@ -162,7 +162,7 @@ function AuthPage() {
               onChange={(e) => setEmail(e.target.value)}
               required
               maxLength={255}
-              className="h-12 rounded-xl border-border bg-surface-2"
+              className="h-9 rounded-md border-border bg-surface-2"
               placeholder="you@example.com"
             />
           </div>
@@ -178,7 +178,7 @@ function AuthPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 minLength={6}
-                className="h-12 rounded-xl border-border bg-surface-2"
+                className="h-9 rounded-md border-border bg-surface-2"
                 placeholder="••••••••"
               />
               <button

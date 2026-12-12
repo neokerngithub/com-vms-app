@@ -107,7 +107,7 @@ export function RecordsTab() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search location, address, ward..."
           maxLength={120}
-          className="h-12 w-full rounded-xl border border-border bg-surface pl-11 pr-4 text-sm text-foreground outline-none ring-ring placeholder:text-muted-foreground focus:ring-2"
+          className="h-9 w-full rounded-md border border-border bg-surface pl-11 pr-4 text-sm text-foreground outline-none ring-ring placeholder:text-muted-foreground focus:ring-2"
         />
       </div>
 

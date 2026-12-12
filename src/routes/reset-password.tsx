@@ -73,7 +73,7 @@ function ResetPasswordPage() {
               onChange={(e) => setPassword(e.target.value)}
               required
               minLength={6}
-              className="h-12 rounded-xl border-border bg-surface-2"
+              className="h-9 rounded-md border-border bg-surface-2"
               placeholder="••••••••"
             />
           </div>
@@ -88,7 +88,7 @@ function ResetPasswordPage() {
               onChange={(e) => setConfirm(e.target.value)}
               required
               minLength={6}
-              className="h-12 rounded-xl border-border bg-surface-2"
+              className="h-9 rounded-md border-border bg-surface-2"
               placeholder="••••••••"
             />
           </div>

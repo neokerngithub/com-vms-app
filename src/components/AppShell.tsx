@@ -88,12 +88,12 @@ export function AppShell({
         onClick={onClick}
         title={collapsed ? label : undefined}
         className={cn(
-          "nav-link tap flex items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] font-semibold",
+          "nav-link flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] font-medium",
           active && "is-active",
           !expanded && "justify-center px-0",
         )}
       >
-        <Icon className="size-[18px] shrink-0" strokeWidth={2} />
+        <Icon className="size-4 shrink-0" strokeWidth={1.75} />
         {expanded && <span className="truncate">{label}</span>}
       </Link>
     );
@@ -104,18 +104,17 @@ export function AppShell({
     const showText = mobile || !collapsed;
     return (
       <div className="sidebar-dark flex h-full flex-col">
-        <div className={cn("flex h-16 items-center gap-3 px-5", !showText && "justify-center px-2")}>
-          <div className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary">
-            <img src="/branding/vms-emblem-white.png" alt="VMS emblem" className="h-5 w-auto" />
+        <div className={cn("flex h-11 items-center gap-2.5 px-4", !showText && "justify-center px-2")}>
+          <div className="grid size-7 shrink-0 place-items-center rounded-md bg-primary">
+            <img src="/branding/vms-emblem-white.png" alt="VMS emblem" className="h-4 w-auto" />
           </div>
           {showText && (
             <div className="min-w-0 leading-tight">
-              <p className="truncate text-[15px] font-extrabold tracking-tight">VMS</p>
-              <p className="truncate text-[11px] font-medium text-[#8a8a8a]">Valuation Management</p>
+              <p className="truncate text-[13px] font-bold tracking-tight">VMS <span className="font-normal text-sidebar-foreground/50">Valuation</span></p>
             </div>
           )}
         </div>
-        <nav className={cn("flex-1 space-y-1 overflow-y-auto px-3 py-4", !showText && "px-2")}>
+        <nav className={cn("flex-1 space-y-0.5 overflow-y-auto px-2 py-3", !showText && "px-2")}>
           {showText && <p className="mono-label px-3 pb-2">Workspace</p>}
           {NAV_LINKS.map((l, i) => navItem(l.to, l.label, l.icon, i + 1, close))}
           {isAdmin && (
@@ -125,12 +124,6 @@ export function AppShell({
             </>
           )}
         </nav>
-        {showText && (
-          <div className="m-3 rounded-xl border border-sidebar-border bg-sidebar-accent p-4">
-            <p className="text-[12.5px] font-bold">Nepal Valuation Suite</p>
-            <p className="mt-1 text-[11.5px] leading-relaxed text-[#8a8a8a]">Ropani · Bigha · Govt. rates, in one workspace.</p>
-          </div>
-        )}
       </div>
     );
   };
@@ -139,8 +132,8 @@ export function AppShell({
     <div className="flex h-[100dvh] w-full overflow-hidden bg-background">
       <aside
         className={cn(
-          "hidden shrink-0 bg-sidebar transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:block",
-          collapsed ? "w-[72px]" : "w-64",
+          "hidden shrink-0 border-r border-sidebar-border bg-sidebar transition-[width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:block",
+          collapsed ? "w-[56px]" : "w-56",
         )}
       >
         {navContent(false)}
@@ -148,7 +141,7 @@ export function AppShell({
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="z-40 shrink-0 border-b border-border bg-card">
-          <div className="flex h-16 items-center gap-3 px-3 md:px-5">
+          <div className="flex h-11 items-center gap-2 px-3 md:px-4">
             <button
               aria-label="Toggle menu"
               onClick={toggleCollapsed}
@@ -168,29 +161,20 @@ export function AppShell({
             </Sheet>
             <div className="hidden h-5 w-px bg-border md:block" />
             <div className="flex min-w-0 flex-1 items-baseline gap-2">
-              <h1 className="truncate text-[18px] font-extrabold tracking-tight text-foreground">{title}</h1>
+              <h1 className="truncate text-[13.5px] font-semibold text-foreground">{title}</h1>
             </div>
-            <span className="hidden items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-[12px] font-semibold text-muted-foreground lg:flex">
-              <span className="size-2 rounded-full bg-success" /> All systems operational
-            </span>
+            {onAdd && (
+              <button onClick={onAdd} aria-label="Add Record" className="flex h-7 items-center gap-1.5 rounded-md bg-primary px-2.5 text-[12.5px] font-semibold text-primary-foreground hover:bg-primary/90">
+                <Plus className="size-3.5" /> Add Record
+              </button>
+            )}
           </div>
         </header>
 
-        <main className={cn("page-transition relative min-h-0 flex-1 survey-grid", bare ? "overflow-hidden" : "overflow-y-auto")}>
-          {bare ? children : <div className="mx-auto w-full max-w-[1320px] px-4 pb-16 pt-6 md:px-8">{children}</div>}
+        <main className={cn("page-transition relative min-h-0 flex-1", bare ? "overflow-hidden" : "overflow-y-auto")}>
+          {bare ? children : <div className="mx-auto w-full max-w-[1180px] px-4 pb-12 pt-5 md:px-6">{children}</div>}
         </main>
       </div>
-
-      {onAdd && (
-        <button
-          onClick={onAdd}
-          aria-label="Add Record"
-          className="tap gradient-brand fixed bottom-6 right-6 z-10 flex items-center gap-2 rounded-full px-5 py-3 text-[13.5px] font-bold text-primary-foreground shadow-[var(--shadow-glow)]"
-        >
-          <Plus className="size-5" />
-          Add Record
-        </button>
-      )}
 
       {extraFloatingActions}
 

@@ -57,7 +57,7 @@
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 0.5rem;
   /* Solid palette: black shades, white shades, brand blue #004aad. No gradients. */
   --background: #050505;
   --foreground: #ffffff;
@@ -135,7 +135,7 @@
   input,
   textarea,
   select {
-    font-size: 16px;
+    font-size: 13.5px;
   }
 }
 

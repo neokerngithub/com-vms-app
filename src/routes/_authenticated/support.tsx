@@ -49,7 +49,7 @@ function SupportPage() {
             href={c.href}
             className="surface-card tap grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-4"
           >
-            <div className="grid size-11 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-primary">
+            <div className="grid size-9 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-primary">
               <c.icon className="size-5" />
             </div>
             <div className="min-w-0">
@@ -60,7 +60,7 @@ function SupportPage() {
         ))}
 
         <div className="surface-card p-5">
-          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+          <p className="text-[12.5px] font-semibold text-foreground">
             Reporting inaccurate data
           </p>
           <p className="mt-2 text-sm text-muted-foreground">

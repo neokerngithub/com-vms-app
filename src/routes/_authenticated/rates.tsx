@@ -144,7 +144,7 @@ function RatesPage() {
                 value={fy}
                 onChange={(e) => setFy(e.target.value)}
                 required
-                className="h-12 w-full rounded-xl border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
+                className="h-9 w-full rounded-md border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
               >
                 {FISCAL_YEARS.map((y) => (
                   <option key={y} value={y}>
@@ -161,7 +161,7 @@ function RatesPage() {
                 required
                 maxLength={120}
                 placeholder="Land Revenue Office, Morang"
-                className="h-12 w-full rounded-xl border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
+                className="h-9 w-full rounded-md border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
               />
             </Field>
             <Field label="Document">
@@ -228,7 +228,7 @@ function RatesPage() {
                   type="url"
                   maxLength={500}
                   placeholder="https://…/rates.pdf or Google Drive link"
-                  className="h-12 w-full rounded-xl border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
+                  className="h-9 w-full rounded-md border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
                 />
               )}
             </Field>
@@ -244,7 +244,7 @@ function RatesPage() {
 
         {!isAdmin && myRates.length > 0 && (
           <div className="space-y-2">
-            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Your contributions</p>
+            <p className="text-[12.5px] font-semibold text-foreground">Your contributions</p>
             {myRates.map((r) => (
               <div key={r.id} className="surface-card flex items-center gap-3 p-4">
                 <FileText className="size-5 shrink-0 text-primary" />
@@ -292,7 +292,7 @@ function RatesPage() {
               key={r.id}
               className="surface-card tap grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-4"
             >
-              <div className="grid size-11 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-primary">
+              <div className="grid size-9 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-primary">
                 <FileText className="size-5" />
               </div>
               <div className="min-w-0">
@@ -318,7 +318,7 @@ function RatesPage() {
                         setEditFy(r.fiscal_year);
                         setEditOffice(r.district_office);
                       }}
-                      className="tap grid size-11 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-muted-foreground"
+                      className="tap grid size-9 shrink-0 place-items-center rounded-xl border border-border bg-surface-2 text-muted-foreground"
                     >
                       <Pencil className="size-4" />
                     </button>
@@ -335,7 +335,7 @@ function RatesPage() {
                           );
                         }
                       }}
-                      className="tap grid size-11 shrink-0 place-items-center rounded-xl border border-destructive/40 bg-surface-2 text-destructive"
+                      className="tap grid size-9 shrink-0 place-items-center rounded-xl border border-destructive/40 bg-surface-2 text-destructive"
                     >
                       <Trash2 className="size-4" />
                     </button>
@@ -347,7 +347,7 @@ function RatesPage() {
                   <select
                     value={editFy}
                     onChange={(e) => setEditFy(e.target.value)}
-                    className="h-12 w-full rounded-xl border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
+                    className="h-9 w-full rounded-md border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
                   >
                     {FISCAL_YEARS.map((y) => (
                       <option key={y} value={y}>
@@ -359,7 +359,7 @@ function RatesPage() {
                     value={editOffice}
                     onChange={(e) => setEditOffice(e.target.value)}
                     maxLength={120}
-                    className="h-12 w-full rounded-xl border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
+                    className="h-9 w-full rounded-md border border-border bg-surface-2 px-4 text-sm text-foreground outline-none ring-ring focus:ring-2"
                   />
                   <div className="grid grid-cols-2 gap-2">
                     <button
@@ -422,7 +422,7 @@ function Pills({
 }) {
   return (
     <div>
-      <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+      <p className="text-[12.5px] font-semibold text-foreground">
         {label}
       </p>
       <div className="no-scrollbar -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1">
@@ -448,7 +448,7 @@ function Pills({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="space-y-2">
-      <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+      <p className="text-[12.5px] font-semibold text-foreground">
         {label}
       </p>
       {children}

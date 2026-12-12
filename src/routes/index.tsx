@@ -49,7 +49,7 @@ function Landing() {
   return (
     <div className="survey-grid flex min-h-[100dvh] flex-col">
       <header className="safe-top border-b border-border bg-background">
-        <div className="mx-auto flex h-12 w-full max-w-6xl items-center gap-3 px-5">
+        <div className="mx-auto flex h-9 w-full max-w-6xl items-center gap-3 px-5">
           <img src="/branding/vms-emblem-white.png" alt="VMS emblem" className="logo-adaptive h-5 w-auto" />
           <span className="font-mono text-[12px] font-semibold tracking-[0.18em] text-foreground">VMS</span>
           <span className="hidden font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground sm:inline">/ Valuation Management System</span>

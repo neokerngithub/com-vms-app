@@ -200,7 +200,7 @@ export function DocViewerModal({
             type="button"
             onClick={() => zoomAt(zoom / 1.3)}
             aria-label="Zoom out"
-            className="tap flex size-11 items-center justify-center rounded-xl border border-border bg-surface-2 text-foreground"
+            className="tap flex size-9 items-center justify-center rounded-xl border border-border bg-surface-2 text-foreground"
           >
             <Minus className="size-4" />
           </button>
@@ -211,7 +211,7 @@ export function DocViewerModal({
             type="button"
             onClick={() => zoomAt(zoom * 1.3)}
             aria-label="Zoom in"
-            className="tap flex size-11 items-center justify-center rounded-xl border border-border bg-surface-2 text-foreground"
+            className="tap flex size-9 items-center justify-center rounded-xl border border-border bg-surface-2 text-foreground"
           >
             <Plus className="size-4" />
           </button>

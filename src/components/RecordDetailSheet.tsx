@@ -90,7 +90,7 @@ export function RecordDetailSheet({
 
               {record.remarks && (
                 <div className="mt-4">
-                  <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                  <p className="text-[12.5px] font-semibold text-foreground">
                     Remarks
                   </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
