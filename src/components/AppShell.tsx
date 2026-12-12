@@ -13,7 +13,7 @@ import {
   Plus,
   ShieldCheck,
 } from "lucide-react";
-import { createContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useState, type ReactNode } from "react";
 
 /** False while a kept-alive tab is hidden, so it ignores drawer/back side-effects. */
 export const TabActiveContext = createContext(true);
@@ -60,15 +60,14 @@ export function AppShell({
 }) {
 
   const [open, setOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(
+    () => typeof window !== "undefined" && window.localStorage.getItem(COLLAPSE_KEY) === "1",
+  );
   const { isAdmin } = useAuth();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   void showTabs;
   void back;
 
-  useEffect(() => {
-    setCollapsed(window.localStorage.getItem(COLLAPSE_KEY) === "1");
-  }, []);
 
   const toggleCollapsed = () => {
     setCollapsed((c) => {
@@ -88,12 +87,12 @@ export function AppShell({
         onClick={onClick}
         title={collapsed ? label : undefined}
         className={cn(
-          "nav-link flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] font-medium",
+          "nav-link flex h-9 items-center gap-3 rounded-md px-2.5 text-[13px] font-medium",
           active && "is-active",
           !expanded && "justify-center px-0",
         )}
       >
-        <Icon className="size-4 shrink-0" strokeWidth={1.75} />
+        <Icon className="size-[18px] shrink-0" strokeWidth={1.75} />
         {expanded && <span className="truncate">{label}</span>}
       </Link>
     );
@@ -147,12 +146,12 @@ export function AppShell({
               onClick={toggleCollapsed}
               className="hidden size-8 shrink-0 place-items-center rounded-sm text-muted-foreground hover:bg-surface-2 hover:text-foreground md:grid"
             >
-              {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
+              {collapsed ? <PanelLeftOpen className="size-[18px]" /> : <PanelLeftClose className="size-[18px]" />}
             </button>
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
                 <button aria-label="Open menu" className="grid size-8 shrink-0 place-items-center rounded-sm border border-border bg-surface text-foreground md:hidden">
-                  <Menu className="size-4" />
+                  <Menu className="size-[18px]" />
                 </button>
               </SheetTrigger>
               <SheetContent side="left" className="w-[85vw] max-w-xs border-border bg-sidebar p-0">
@@ -165,7 +164,7 @@ export function AppShell({
             </div>
             {onAdd && (
               <button onClick={onAdd} aria-label="Add Record" className="flex h-7 items-center gap-1.5 rounded-md bg-primary px-2.5 text-[12.5px] font-semibold text-primary-foreground hover:bg-primary/90">
-                <Plus className="size-3.5" /> Add Record
+                <Plus className="size-4" /> Add Record
               </button>
             )}
           </div>
