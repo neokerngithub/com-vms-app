@@ -24,6 +24,7 @@ export type Database = {
           id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           created_at?: string
@@ -54,6 +55,7 @@ export type Database = {
           id: string
           pdf_url: string
         }
+        ComputedFields: never
         Insert: {
           approval_status?: string
           created_at?: string
@@ -88,6 +90,7 @@ export type Database = {
           verification_status: string
           verification_type: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -124,6 +127,7 @@ export type Database = {
           record_id: string
           reported_by: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -172,6 +176,7 @@ export type Database = {
           unit: Database["public"]["Enums"]["area_unit"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -226,6 +231,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -246,6 +252,7 @@ export type Database = {
           id: string | null
           is_verified: boolean | null
         }
+        ComputedFields: never
         Insert: {
           full_name?: string | null
           id?: string | null
